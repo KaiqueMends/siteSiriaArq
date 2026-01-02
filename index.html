@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siria Mendes | Arquitetura Viva</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* --- Variáveis e Reset --- */
+        :root {
+            --primary: #2d6a4f;
+            --secondary: #d8f3dc;
+            --accent: #b7e4c7;
+            --dark: #1b4332;
+            --light: #f4f7f6;
+            --white: #ffffff;
+            --whatsapp: #25D366; /* Cor oficial do WhatsApp */
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            scroll-behavior: smooth; /* Rolagem suave */
+        }
+
+        h1, h2, h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* --- Header --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -1px;
+            text-transform: uppercase;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .cta-btn {
+            padding: 0.7rem 1.5rem;
+            background-color: var(--primary);
+            color: var(--white);
+            border-radius: 0px;
+            font-weight: 600;
+            transition: var(--transition);
+            cursor: pointer;
+            border: 1px solid var(--primary);
+        }
+
+        .cta-btn:hover {
+            background-color: var(--dark);
+            border-color: var(--dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(45, 106, 79, 0.2);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 8rem 5% 4rem;
+            background: linear-gradient(135deg, #f4f7f6 50%, #e8f5e9 100%);
+            position: relative;
+            gap: 3rem;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            z-index: 2;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 2.5rem;
+            max-width: 450px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-image {
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 30px 30px 70px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 300px;
+            height: 400px;
+            background-color: #ddd;
+            transition: var(--transition);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1.2s ease;
+        }
+
+        .hero-image:hover img {
+            transform: scale(1.03);
+        }
+
+        /* --- Features Section --- */
+        .features {
+            padding: 6rem 5%;
+            background-color: var(--white);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .card {
+            padding: 2.5rem;
+            background: var(--light);
+            transition: var(--transition);
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+
+        .card:hover {
+            background: var(--white);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+            border-color: var(--secondary);
+        }
+
+        .card i {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        /* --- Interactive Section --- */
+        .interactive {
+            padding: 6rem 5%;
+            text-align: center;
+            background-color: var(--dark);
+            color: var(--white);
+            position: relative;
+        }
+
+        .fact-box {
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .fact-display {
+            font-size: 1.8rem;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 300;
+            font-style: italic;
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 2rem 0;
+            padding: 2rem;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(5px);
+        }
+
+        .interactive button {
+            background: var(--white);
+            color: var(--dark);
+            border: none;
+            padding: 1rem 2.5rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .interactive button:hover {
+            background: var(--accent);
+            transform: scale(1.05);
+        }
+
+        /* --- Gallery --- */
+        .gallery {
+            padding: 6rem 5%;
+        }
+
+        .gallery-header {
+            margin-bottom: 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            flex-wrap: wrap;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .gallery-item {
+            height: 400px;
+            overflow: hidden;
+            position: relative;
+            background-color: #eee;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+            filter: grayscale(20%);
+        }
+
+        .gallery-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 2rem;
+            background: linear-gradient(to top, rgba(27, 67, 50, 0.9), transparent);
+            color: white;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+            filter: grayscale(0%);
+        }
+
+        .gallery-item:hover .gallery-info {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- NOVA SEÇÃO DE CONTATO / ORÇAMENTO --- */
+        .contact {
+            padding: 6rem 5%;
+            background-color: var(--white);
+            border-top: 1px solid #eee;
+        }
+
+        .contact-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .contact p {
+            color: #666;
+            margin-bottom: 3rem;
+        }
+
+        .contact-form {
+            display: grid;
+            gap: 1.5rem;
+            text-align: left;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid #ddd;
+            background-color: var(--light);
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+            outline: none;
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            border-color: var(--primary);
+            background-color: var(--white);
+            box-shadow: 0 0 0 3px var(--secondary);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .whatsapp-btn {
+            background-color: var(--whatsapp);
+            color: white;
+            border: none;
+            padding: 1.2rem;
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 1rem;
+        }
+
+        .whatsapp-btn:hover {
+            background-color: #1ebc57;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.2);
+        }
+
+        /* --- Footer --- */
+        footer {
+            padding: 4rem 5%;
+            background-color: var(--light);
+            border-top: 1px solid #e0e0e0;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #888;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* --- Responsividade --- */
+        @media (min-width: 992px) {
+            .hero {
+                text-align: left;
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                padding-top: 6rem;
+            }
+
+            .hero-content {
+                text-align: left;
+                width: 25%;
+                margin: 0;
+                flex-shrink: 0;
+            }
+            
+            .hero p { margin-left: 0; }
+            .hero h1 { font-size: 3.8rem; }
+
+            .hero-image {
+                display: block;
+                width: 70%;
+                height: 80vh;
+                max-width: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            nav { display: none; }
+            .hero { gap: 2rem; }
+            .gallery-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Siria Mendes <span style="font-weight:300">ARQ.</span></div>
+        <nav>
+            <ul>
+                <li><a href="#concept">Conceito</a></li>
+                <li><a href="#portfolio">Projetos</a></li>
+                <li><a href="#contact">Orçamento</a></li>
+            </ul>
+        </nav>
+        <a href="#contact" class="cta-btn">Orçamento</a>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Onde a luz <br>encontra a forma.</h1>
+            <p>Arquitetura contemporânea que respeita o entorno. Projetos que integram natureza, minimalismo e funcionalidade.</p>
+            <a href="#portfolio" class="cta-btn" style="background:transparent; color:var(--dark); border:1px solid var(--dark)">Ver Portfolio &rarr;</a>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1600607686527-6fb886090705?q=80&w=2000&auto=format&fit=crop" alt="Casa Moderna Minimalista">
+        </div>
+    </section>
+
+    <section id="concept" class="features">
+        <h2 style="font-size: 2rem; margin-bottom:1rem;">Fundamentos do Design</h2>
+        <div class="features-grid">
+            <div class="card">
+                <i class="fas fa-leaf"></i>
+                <h3>Biofilia</h3>
+                <p>Integração total com a natureza. Uso de ventilação cruzada, iluminação natural e materiais orgânicos.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-cube"></i>
+                <h3>Minimalismo</h3>
+                <p>A eliminação do excesso. Linhas puras e espaços vazios que permitem a mente respirar.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-ruler-combined"></i>
+                <h3>Funcionalidade</h3>
+                <p>A forma segue a função. Cada metro quadrado é planejado para o conforto e usabilidade humana.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="interactive" class="interactive">
+        <div class="fact-box">
+            <h2 style="font-weight: 300; letter-spacing: 2px; font-size: 1rem;">FILOSOFIA DO ESTÚDIO</h2>
+            <div class="fact-display" id="quoteDisplay">
+                "A simplicidade é o último grau de sofisticação."
+            </div>
+            <button onclick="generateQuote()">Nova Inspiração</button>
+        </div>
+    </section>
+
+    <section id="portfolio" class="gallery">
+        <div class="gallery-header">
+            <div>
+                <h2>Projetos Selecionados</h2>
+                <p>Residencial & Comercial</p>
+            </div>
+            <a href="#" style="border-bottom: 1px solid var(--dark); padding-bottom: 5px;">Ver arquivo completo</a>
+        </div>
+        
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=800&auto=format&fit=crop" alt="Interior Minimalista">
+                <div class="gallery-info">
+                    <h3>Casa Vértice</h3>
+                    <p>Interiores / São Paulo</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1518241353330-0f7941c2d9b5?q=80&w=800&auto=format&fit=crop" alt="Fachada Madeira">
+                <div class="gallery-info">
+                    <h3>Refúgio da Serra</h3>
+                    <p>Residencial / Minas Gerais</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=800&auto=format&fit=crop" alt="Escritório Moderno">
+                <div class="gallery-info">
+                    <h3>Ateliê Urbano</h3>
+                    <p>Comercial / Curitiba</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=800&auto=format&fit=crop" alt="Área Externa">
+                <div class="gallery-info">
+                    <h3>Jardim Suspenso</h3>
+                    <p>Paisagismo / Rio de Janeiro</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="contact-container">
+            <h2>Solicite um Orçamento</h2>
+            <p>Conte sobre seu sonho e vamos transformá-lo em realidade. Preencha abaixo para iniciar a conversa.</p>
+            
+            <form id="whatsappForm" class="contact-form">
+                <div class="form-group">
+                    <label for="clientName">Seu Nome</label>
+                    <input type="text" id="clientName" class="form-input" placeholder="Como podemos te chamar?" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="serviceType">Tipo de Projeto</label>
+                    <select id="serviceType" class="form-select">
+                        <option value="Projeto Arquitetônico">Projeto Arquitetônico</option>
+                        <option value="Design de Interiores">Design de Interiores</option>
+                        <option value="Consultoria">Consultoria</option>
+                        <option value="Paisagismo">Paisagismo</option>
+                        <option value="Reforma">Reforma</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="clientMessage">Detalhes do Projeto</label>
+                    <textarea id="clientMessage" class="form-textarea" placeholder="Breve descrição, metragem aproximada ou local..." required></textarea>
+                </div>
+
+                <button type="submit" class="whatsapp-btn">
+                    Enviar via WhatsApp <i class="fab fa-whatsapp" style="font-size: 1.2rem;"></i>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Siria Mendes Arquitetura. Designed with Nature.</p>
+    </footer>
+
+    <script>
+        // Lógica das Citações (Mantida)
+        const quotes = [
+            "A arquitetura é o jogo sábio, correto e magnífico dos volumes dispostos sob a luz. - Le Corbusier",
+            "Menos é mais. - Mies van der Rohe",
+            "A forma segue a função - essa é uma má compreensão. A forma e a função devem ser uma só. - Frank Lloyd Wright",
+            "Eu não crio pássaros. Eu crio ninhos. - Siza Vieira",
+            "A casa deve ser o estojo da vida, a máquina de felicidade. - Le Corbusier",
+            "A simplicidade é a glória da expressão. - Walt Whitman"
+        ];
+
+        function generateQuote() {
+            const display = document.getElementById('quoteDisplay');
+            const randomIndex = Math.floor(Math.random() * quotes.length);
+            
+            display.style.opacity = 0;
+            setTimeout(() => {
+                display.innerText = `"${quotes[randomIndex]}"`;
+                display.style.opacity = 1;
+            }, 300);
+        }
+
+        document.getElementById('quoteDisplay').style.transition = "opacity 0.4s ease";
+
+        // --- NOVA LÓGICA: WHATSAPP REDIRECT ---
+        document.getElementById('whatsappForm').addEventListener('submit', function(e) {
+            e.preventDefault(); // Impede o recarregamento da página
+
+            // 1. Capture os dados
+            const name = document.getElementById('clientName').value;
+            const service = document.getElementById('serviceType').value;
+            const message = document.getElementById('clientMessage').value;
+
+            // 2. Número de telefone (SUBSTITUA PELO SEU NÚMERO REAL)
+            // Formato: CódigoPais + DDD + Número (sem símbolos)
+            const phoneNumber = "5575982523752"; 
+
+            // 3. Monte a mensagem
+            const fullMessage = `Olá, meu nome é *${name}*.\n\nGostaria de um orçamento para: *${service}*.\n\nDetalhes: ${message}`;
+
+            // 4. Codifique para URL
+            const encodedMessage = encodeURIComponent(fullMessage);
+
+            // 5. Redirecione
+            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+            window.open(whatsappUrl, '_blank');
+        });
+    </script>
+</body>
+</html>
